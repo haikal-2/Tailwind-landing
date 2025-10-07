@@ -1,0 +1,90 @@
+<!-- /tailwind-landing/index.html -->
+<!DOCTYPE html>
+<html lang="id" class="transition-colors duration-500">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page - Tailwind (Dark Mode)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Persist dark mode
+    if (localStorage.theme === 'dark' ||
+        (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+    }
+  </script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200 transition-colors duration-500">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-5 bg-white dark:bg-gray-800 shadow">
+    <h1 class="text-2xl font-bold">BrandLogo</h1>
+    <nav class="space-x-4 flex items-center">
+      <a href="#" class="hover:text-blue-500 dark:hover:text-blue-400">Home</a>
+      <a href="#" class="hover:text-blue-500 dark:hover:text-blue-400">Features</a>
+      <a href="#" class="hover:text-blue-500 dark:hover:text-blue-400">Contact</a>
+      <button onclick="toggleTheme()" class="ml-4 px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+        🌓
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-20 bg-blue-100 dark:bg-blue-900 transition-colors">
+    <h2 class="text-4xl font-bold mb-4">Solusi Cerdas untuk Bisnis Modern</h2>
+    <p class="mb-6 text-gray-600 dark:text-gray-300">Bangun dan kembangkan bisnis Anda dengan layanan kami.</p>
+    <a href="#" class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 dark:hover:bg-blue-500 transition">Mulai Sekarang</a>
+  </section>
+
+  <!-- Features -->
+  <section class="container mx-auto py-16 grid md:grid-cols-3 gap-8 px-6">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <h3 class="text-xl font-semibold mb-2">Desain Responsif</h3>
+      <p>Kami pastikan tampilan optimal di semua perangkat.</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <h3 class="text-xl font-semibold mb-2">Kinerja Cepat</h3>
+      <p>Optimasi performa untuk pengalaman pengguna terbaik.</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <h3 class="text-xl font-semibold mb-2">Integrasi Mudah</h3>
+      <p>Dapat disesuaikan dengan kebutuhan bisnis Anda.</p>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="bg-gray-100 dark:bg-gray-800 py-16 transition-colors">
+    <h2 class="text-center text-2xl font-bold mb-8">Apa Kata Mereka</h2>
+    <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-6 px-6">
+      <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow text-center">
+        <p>"Layanan luar biasa! Hasil melebihi ekspektasi."</p>
+        <h4 class="mt-3 font-semibold">– Andi</h4>
+      </div>
+      <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow text-center">
+        <p>"Sangat mudah digunakan dan tampilannya elegan."</p>
+        <h4 class="mt-3 font-semibold">– Budi</h4>
+      </div>
+      <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow text-center">
+        <p>"Solusi digital terbaik untuk usaha kecil."</p>
+        <h4 class="mt-3 font-semibold">– Citra</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 dark:bg-gray-900 text-white text-center p-6 transition-colors">
+    <p>© 2025 BrandLogo | Ikuti kami di
+      <a href="#" class="text-blue-400 hover:underline">Instagram</a>,
+      <a href="#" class="text-blue-400 hover:underline">Facebook</a>.
+    </p>
+  </footer>
+</body>
+</html>
